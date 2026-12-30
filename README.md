@@ -2,7 +2,7 @@
 
 Free disk space safely with your coding agent — without guessing what is safe to delete.
 
-[![skills.sh](https://img.shields.io/badge/skills.sh-aryanvasudev%2Fspaceclean-111111?logo=github)](https://skills.sh)
+[![skills.sh](https://skills.sh/b/aryanvasudev/spaceclean)](https://skills.sh/aryanvasudev/spaceclean)
 [![CI](https://github.com/aryanvasudev/spaceclean/actions/workflows/ci.yml/badge.svg)](https://github.com/aryanvasudev/spaceclean/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Platform](https://img.shields.io/badge/Platform-Linux%20%7C%20Windows%20(planned)-4c1)](https://github.com/aryanvasudev/spaceclean#platforms)
