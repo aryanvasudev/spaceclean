@@ -1,6 +1,10 @@
 ---
 name: tidy
 description: Safely audit and clean disk storage, uninstall apps completely with leftovers, clear regenerable system and project build caches (node_modules, .next, .venv, target, dist, pkg caches), prune unused Flatpak/Snap/container/VM data, ask the user before risky or ambiguous deletions, and report exact old vs new disk usage with verified elevated commands. Routes to tidy-linux on Linux (Fedora, Debian/Ubuntu, Arch, openSUSE, NixOS, Alpine); tidy-windows is planned. Use whenever the user invokes tidy or asks to free disk space, clean up storage, clear temp/cache files, clean project caches, scan what is using space, uninstall apps completely, or remove leftover/obsolete files.
+license: MIT
+metadata:
+  author: Aryan Vasudev
+  version: "0.1.0"
 ---
 
 # tidy

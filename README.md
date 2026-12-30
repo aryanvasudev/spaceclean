@@ -1,49 +1,36 @@
 # tidy
 
-A short, cross-agent skill for safe, evidence-based storage cleanup and complete app uninstallation.
+Free disk space safely with your coding agent — without guessing what is safe to delete.
 
-Installs as **`tidy`** and routes by OS:
-- **`tidy-linux`** — ready (Fedora, Debian/Ubuntu, Arch, openSUSE, NixOS, Alpine)
-- **`tidy-windows`** — planned (will be authored on Windows)
+[![skills.sh](https://img.shields.io/badge/skills.sh-aryanvasudev%2Ftidy-111111?logo=github)](https://skills.sh)
+[![CI](https://github.com/aryanvasudev/tidy/actions/workflows/ci.yml/badge.svg)](https://github.com/aryanvasudev/tidy/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Platform](https://img.shields.io/badge/Platform-Linux%20%7C%20Windows%20(planned)-4c1)](https://github.com/aryanvasudev/tidy#platforms)
 
-Works with **Claude Code**, **Codex**, **Antigravity / Gemini**, **GitHub Copilot**, **OpenCode**, and any agent that supports the `SKILL.md` convention.
-
-## What `tidy-linux` Does
-
-- Captures exact before/after disk usage (`df -hT` + `btrfs filesystem usage` on Btrfs, explaining compression/reflink differences).
-- Locates requested apps across **every** install source: `dnf`/`dnf5`, `apt`/`dpkg`, `pacman`/AUR, `zypper`, `apk`, `nix`, `brew`, Flatpak (`--system` & `--user`), Snap, unowned `pip` installs, `.desktop` files, systemd units, autostart entries, and VM disk images.
-- Audits extra Linux waste beyond app caches: duplicate Flatpak runtimes, unused explicitly-installed Flatpak SDKs, orphaned `~/.var/app/*` data, disabled Snap revisions, journal logs, crash dumps, dangling container images, Snapper/Timeshift snapshots, local LLM models, and project build caches (`node_modules`, `.next`, `.venv`, `target`, `dist`, `build`, `.gradle`, `vendor`, `Pods`).
-- Enforces **3 safety tiers**:
-  - **Tier 1 (auto-safe):** regenerable inactive dev/browser/thumbnail caches, dangling-only container images, verified-empty uninstalled app leftovers.
-  - **Tier 2 (asks first):** Trash, project build caches, running browser caches, backups inside app configs, orphaned Flatpak user data, old kernels, snapshots, VMs, installers in `~/Downloads`, unused SDKs/models, non-dangling container data.
-  - **Tier 3 (protected):** source code, `.env`/API-key dirs, browser profiles/logins, active databases/volumes, personal documents/backups, running kernel + 1 fallback.
-- Dry-runs system package removals before producing a single copy-pasteable `sudo` block when root access requires a password.
-- Outputs a structured final report with old vs new storage status, what was cleaned, restore commands for cleared project caches, verified `sudo` commands, and optional items left intact.
-
-## Structure
-
-```text
-tidy/
-├── SKILL.md                    # name: tidy — OS router (tidy-linux now, tidy-windows planned)
-├── README.md
-├── LICENSE                     # MIT
-├── references/
-│   ├── linux.md                # tidy-linux workflow, safety tiers, confirmation flow, report template
-│   └── linux-catalog.md        # Cross-distro Linux cleanup reference
-└── scripts/
-    └── scan_linux.sh           # Read-only, distro-agnostic Linux storage scanner
-```
+`tidy` installs as a single cross-agent skill and routes by OS. It scans read-only first, enforces strict safety tiers, asks before touching anything ambiguous, dry-runs system removals, and prints exact before/after storage numbers.
 
 ## Install
+
+```bash
+# Install globally across detected coding agents
+npx skills add aryanvasudev/tidy -g
+
+# Install into the current project only
+npx skills add aryanvasudev/tidy
+
+# Preview available skills without installing
+npx skills add aryanvasudev/tidy --list
+```
+
+Works out of the box with **Claude Code**, **Codex**, **Antigravity / Gemini**, **GitHub Copilot**, **OpenCode**, **Cursor**, and any agent supporting the [`SKILL.md`](SKILL.md) standard.
+
+<details>
+<summary>Manual install (clone + symlink)</summary>
 
 ```bash
 git clone https://github.com/aryanvasudev/tidy.git ~/.agents/skills/tidy
 chmod +x ~/.agents/skills/tidy/scripts/scan_linux.sh
 
-# Or keep the repo in ~/Documents/Projects/tidy and symlink:
-# ln -sfn ~/Documents/Projects/tidy ~/.agents/skills/tidy
-
-# Link for whichever agents you use:
 for dir in \
   ~/.claude/skills \
   ~/.codex/skills \
@@ -55,13 +42,76 @@ for dir in \
 done
 ```
 
+</details>
+
 ## Usage
 
-Ask your coding agent naturally:
+Ask your agent naturally:
 
-- *"Run tidy to clean up my storage safely and tell me old vs new disk space."*
+- *"Run tidy to clean up my storage safely and show old vs new disk space."*
 - *"Use tidy to uninstall VirtualBox, LibreOffice, and Quick Share completely with leftovers."*
-- *"Scan what's eating disk space, clear safe caches, and ask before touching Trash or project folders."*
+- *"Scan what is eating disk space, clear safe caches, and ask before touching Trash or project folders."*
+
+## Example Output
+
+```markdown
+| Metric | Old | New | Change |
+|---|---:|---:|---:|
+| Used (`df -h /`) | 74G | 59G | -15G |
+| Free (`df -h /`) | 23G | 37G | +14G |
+| Usage % | 77% | 62% | -15% |
+```
+
+Followed by:
+1. Items cleaned (with exact sizes and restore commands like `npm ci` / `uv sync`)
+2. Per-app uninstall status across RPM/DEB/Arch, Flatpak, Snap, `pip`, and leftovers
+3. One dry-run-verified `sudo` command block (when elevation requires a password)
+4. Optional items kept intact (Trash summary, backups, running browser caches, large dev/AI dirs)
+
+## Safety Model
+
+| Tier | Policy | Examples |
+|---|---|---|
+| **Tier 1 — Auto-safe** | Cleans directly | Inactive pkg/dev caches (`npm`, `uv`, `go-build`, `thumbnails`), inactive browser HTTP caches, dangling-only container images, empty uninstalled app configs |
+| **Tier 2 — Ask first** | One batched prompt before deleting | Trash, project build dirs (`node_modules`, `.next`, `.venv`, `target`, `dist`), running app caches, `.bak` backups, orphaned `~/.var/app/*` data, unused Flatpak SDKs, Snap disabled revisions, old kernels, Snapper/Timeshift snapshots, VMs, local LLM models, `~/Downloads` installers |
+| **Tier 3 — Protected** | Never auto-deleted | Source code, `.env` / API-key folders, SSH/GPG keys, active DBs/volumes, browser profiles/passwords/bookmarks, Service Worker `CacheStorage`, personal documents, running kernel + 1 fallback |
+
+## Platforms
+
+| Target | Status | Coverage |
+|---|---|---|
+| **`tidy-linux`** | Ready | Fedora (`dnf5`/`dnf`), Debian/Ubuntu (`apt`/`dpkg`), Arch (`pacman`/AUR), openSUSE (`zypper`/`snapper`), Alpine (`apk`), Nix/NixOS, Linuxbrew, Flatpak (`--system` & `--user`), Snap, AppImage, Docker/Podman, VMs, Steam/Wine/Bottles, dev & AI caches, project build caches |
+| **`tidy-windows`** | Planned | Will be authored and tested on Windows (`references/windows.md` + `scripts/scan_windows.ps1`) |
+| **macOS** | Not yet | Open to PRs |
+
+## Project Cache 4-Gate Check
+
+Before deleting any project build/dependency folder (`node_modules`, `.next`, `.venv`, `target`, `dist`, `build`, `.gradle`, `vendor`, `Pods`), `tidy` verifies:
+
+1. Source manifest + lockfile exists in the parent directory (`package.json`, `pyproject.toml`/`uv.lock`, `Cargo.toml`, etc.)
+2. Zero git-tracked files live inside the target directory
+3. No running dev server or process is using the project
+4. Only the exact cache subdir is deleted — never source code, `.env`, secrets, or databases
+
+## Repository Structure
+
+```text
+tidy/
+├── SKILL.md                    # Entry point & OS router (name: tidy)
+├── README.md
+├── CONTRIBUTING.md
+├── LICENSE                     # MIT
+├── .github/workflows/ci.yml    # Frontmatter, link & shell script checks
+├── references/
+│   ├── linux.md                # tidy-linux workflow, safety tiers & report format
+│   └── linux-catalog.md        # Cross-distro Linux cleanup reference
+└── scripts/
+    └── scan_linux.sh           # Read-only Linux storage scanner
+```
+
+## Contributing
+
+Contributions are welcome — especially distro edge cases and `tidy-windows`. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 

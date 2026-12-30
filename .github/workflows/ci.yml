@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check SKILL.md frontmatter
+        run: |
+          python3 - <<'EOF'
+          from pathlib import Path
+          text = Path("SKILL.md").read_text(encoding="utf-8")
+          assert text.startswith("---\n"), "SKILL.md must start with YAML frontmatter"
+          frontmatter = text.split("---\n", 2)[1]
+          assert "name: tidy" in frontmatter, "Missing name: tidy"
+          assert "description:" in frontmatter, "Missing description:"
+          print("SKILL.md frontmatter OK")
+          EOF
+
+      - name: Check local markdown links
+        run: |
+          python3 - <<'EOF'
+          import re
+          from pathlib import Path
+          link_re = re.compile(r'\[[^\]]+\]\(([^)#]+)(?:#[^)]*)?\)')
+          missing = []
+          for md in [Path("SKILL.md"), Path("README.md"), Path("CONTRIBUTING.md"), *Path("references").glob("*.md")]:
+              if not md.exists():
+                  continue
+              for target in link_re.findall(md.read_text(encoding="utf-8")):
+                  if target.startswith(("http://", "https://", "mailto:")):
+                      continue
+                  if not (md.parent / target).resolve().exists():
+                      missing.append(f"{md} -> {target}")
+          assert not missing, "Broken local links:\n" + "\n".join(missing)
+          print("All local markdown links OK")
+          EOF
+
+      - name: Validate shell scripts
+        run: |
+          chmod +x scripts/*.sh
+          bash -n scripts/*.sh
+          shellcheck -S warning scripts/*.sh
