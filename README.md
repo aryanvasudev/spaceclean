@@ -12,14 +12,13 @@ Free disk space safely with your coding agent — without guessing what is safe 
 ## Install
 
 ```bash
-# Install globally across detected coding agents
-npx skills add aryanvasudev/spaceclean -g
-
-# Install into the current project only
 npx skills add aryanvasudev/spaceclean
+```
 
-# Preview available skills without installing
-npx skills add aryanvasudev/spaceclean --list
+Global install across detected coding agents:
+
+```bash
+npx skills add aryanvasudev/spaceclean -g
 ```
 
 Works out of the box with **Claude Code**, **Codex**, **Antigravity / Gemini**, **GitHub Copilot**, **OpenCode**, **Cursor**, and any agent supporting the [`SKILL.md`](SKILL.md) standard.
