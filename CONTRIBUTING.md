@@ -1,6 +1,6 @@
-# Contributing to tidy
+# Contributing to spaceclean
 
-Thanks for helping make `tidy` safer and more useful across systems.
+Thanks for helping make `spaceclean` safer and more useful across systems.
 
 ## Principles
 
@@ -11,12 +11,12 @@ Thanks for helping make `tidy` safer and more useful across systems.
 
 ## Adding Platform Support
 
-### `tidy-windows` (planned)
+### `spaceclean-windows` (planned)
 - Add `references/windows.md` following the 3-tier safety model and mandatory report format in [references/linux.md](references/linux.md).
 - Add a read-only PowerShell scanner at `scripts/scan_windows.ps1`.
 - Update the Windows routing bullet in [SKILL.md](SKILL.md) and the Platforms table in [README.md](README.md).
 
-### `tidy-linux` improvements
+### `spaceclean-linux` improvements
 - Add new distro tools or cache paths to [references/linux-catalog.md](references/linux-catalog.md).
 - Update [scripts/scan_linux.sh](scripts/scan_linux.sh) only with read-only checks.
 

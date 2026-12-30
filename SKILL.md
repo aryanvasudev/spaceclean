@@ -1,13 +1,13 @@
 ---
-name: tidy
-description: Safely audit and clean disk storage, uninstall apps completely with leftovers, clear regenerable system and project build caches (node_modules, .next, .venv, target, dist, pkg caches), prune unused Flatpak/Snap/container/VM data, ask the user before risky or ambiguous deletions, and report exact old vs new disk usage with verified elevated commands. Routes to tidy-linux on Linux (Fedora, Debian/Ubuntu, Arch, openSUSE, NixOS, Alpine); tidy-windows is planned. Use whenever the user invokes tidy or asks to free disk space, clean up storage, clear temp/cache files, clean project caches, scan what is using space, uninstall apps completely, or remove leftover/obsolete files.
+name: spaceclean
+description: Safely audit and clean disk storage, uninstall apps completely with leftovers, clear regenerable system and project build caches (node_modules, .next, .venv, target, dist, pkg caches), prune unused Flatpak/Snap/container/VM data, ask the user before risky or ambiguous deletions, and report exact old vs new disk usage with verified elevated commands. Routes to spaceclean-linux on Linux (Fedora, Debian/Ubuntu, Arch, openSUSE, NixOS, Alpine); spaceclean-windows is planned. Use whenever the user invokes spaceclean or asks to free disk space, clean up storage, clear temp/cache files, clean project caches, scan what is using space, uninstall apps completely, or remove leftover/obsolete files.
 license: MIT
 metadata:
   author: Aryan Vasudev
   version: "0.1.0"
 ---
 
-# tidy
+# spaceclean
 
 Cross-platform safe storage cleanup skill. Detects the host OS first, then loads the matching platform guide.
 
@@ -15,8 +15,8 @@ Cross-platform safe storage cleanup skill. Detects the host OS first, then loads
 
 Detect the OS before doing anything else:
 
-- **Linux (`tidy-linux`)** — ready now. Read [references/linux.md](references/linux.md) and follow every safety gate, confirmation rule, and report requirement in full. Consult [references/linux-catalog.md](references/linux-catalog.md) for cross-distro commands and extra disk hogs.
-- **Windows (`tidy-windows`)** — not implemented yet. Tell the user `tidy-windows` is not built yet, and do not improvise destructive Windows cleanup commands using the Linux guide.
+- **Linux (`spaceclean-linux`)** — ready now. Read [references/linux.md](references/linux.md) and follow every safety gate, confirmation rule, and report requirement in full. Consult [references/linux-catalog.md](references/linux-catalog.md) for cross-distro commands and extra disk hogs.
+- **Windows (`spaceclean-windows`)** — not implemented yet. Tell the user `spaceclean-windows` is not built yet, and do not improvise destructive Windows cleanup commands using the Linux guide.
 - **macOS / other OS** — not supported yet. Report cleanly and stop.
 
 ## Shared Core Rules (All Platforms)

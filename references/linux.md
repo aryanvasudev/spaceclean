@@ -1,4 +1,4 @@
-# tidy-linux
+# spaceclean-linux
 
 Perform safe, evidence-based Linux storage audits and cleanups across any major distro. Never break the OS, never uninstall required packages, never delete personal data or unrecoverable files silently, ask concise confirmation questions for borderline items, and always report exact before/after disk usage.
 
@@ -41,7 +41,7 @@ Classify every cleanup candidate into one of three tiers before acting:
 
 ### 1. Capture Baseline & Scan (Read-Only)
 
-Locate this skill's directory (commonly `~/.agents/skills/tidy` or symlinked into the agent's skills dir) and run its read-only scanner:
+Locate this skill's directory (commonly `~/.agents/skills/spaceclean` or symlinked into the agent's skills dir) and run its read-only scanner:
 
 ```bash
 bash <skill-dir>/scripts/scan_linux.sh

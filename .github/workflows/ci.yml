@@ -18,7 +18,7 @@ jobs:
           text = Path("SKILL.md").read_text(encoding="utf-8")
           assert text.startswith("---\n"), "SKILL.md must start with YAML frontmatter"
           frontmatter = text.split("---\n", 2)[1]
-          assert "name: tidy" in frontmatter, "Missing name: tidy"
+          assert "name: spaceclean" in frontmatter, "Missing name: spaceclean"
           assert "description:" in frontmatter, "Missing description:"
           print("SKILL.md frontmatter OK")
           EOF

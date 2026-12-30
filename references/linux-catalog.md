@@ -1,4 +1,4 @@
-# tidy-linux Cleanup Catalog
+# spaceclean-linux Cleanup Catalog
 
 Cross-distro reference of common Linux disk hogs, safe cleanup commands, dry-run checks, and risk tiers. Consult this when auditing unfamiliar distros or hunting extra space beyond user caches.
 

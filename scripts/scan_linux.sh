@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Read-only Linux storage audit script for tidy (tidy-linux).
+# Read-only Linux storage audit script for spaceclean (spaceclean-linux).
 # Makes zero modifications to the filesystem.
 
 set -u
